@@ -15,16 +15,22 @@
             box-sizing: border-box;
         }
 
-        body {
-            min-height: 100vh;
-            background: #101B32;
-            color: #FFFFFF;
-            font-family: Arial, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
+        :root {
+    --navy: #14233B;
+    --soft-white: #F5F3EF;
+    --powder-blue: #B8C8D9;
+    --blush-beige: #D8C8BD;
+    --slate-blue: #7D91A8;
+    --warm-ivory: #E7E3DC;
+}
+
+body {
+    background-color: var(--navy);
+    color: var(--soft-white);
+    font-family: Georgia, serif;
+    text-align: center;
+    padding-top: 150px;
+}
         }
 
         .welcome {
