@@ -4,14 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Happy Birthday, Bagas</title>
 
 <!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   COLOR PALETTE
+========================= */
+
 :root {
   --navy: #142943;
   --deep-navy: #0d1d31;
@@ -45,14 +52,16 @@ button {
   cursor: pointer;
 }
 
-/* FLOATING PARTICLES */
+/* =========================
+   PARTICLES ANIMATION
+========================= */
 
 .particles {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 0;
+  z-index: 20;
 }
 
 .particle {
@@ -71,15 +80,24 @@ button {
     transform: translateY(0);
     opacity: 0;
   }
-  20% { opacity: .5; }
-  80% { opacity: .3; }
+
+  20% {
+    opacity: .5;
+  }
+
+  80% {
+    opacity: .3;
+  }
+
   100% {
     transform: translateY(-110vh);
     opacity: 0;
   }
 }
 
-/* GENERAL */
+/* =========================
+   GENERAL
+========================= */
 
 section {
   position: relative;
@@ -116,7 +134,25 @@ section {
   margin: 30px auto;
 }
 
-/* OPENING */
+.outline-button {
+  margin-top: 35px;
+  padding: 17px 38px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--ivory);
+  letter-spacing: 3px;
+  font-size: 11px;
+  transition: .4s;
+}
+
+.outline-button:hover {
+  background: var(--gold);
+  color: var(--deep-navy);
+}
+
+/* =========================
+   OPENING PAGE
+========================= */
 
 #opening {
   min-height: 100vh;
@@ -125,8 +161,13 @@ section {
   justify-content: center;
   flex-direction: column;
   padding: 30px;
+
   background:
-    radial-gradient(ellipse at center, #203c5b 0%, var(--navy) 70%);
+    radial-gradient(
+      ellipse at center,
+      #203c5b 0%,
+      var(--navy) 70%
+    );
 }
 
 .opening-content {
@@ -149,31 +190,25 @@ section {
   color: var(--ivory);
 }
 
-.outline-button {
-  margin-top: 40px;
-  padding: 17px 38px;
-  border: 1px solid var(--gold);
-  background: transparent;
-  color: var(--ivory);
-  letter-spacing: 3px;
-  font-size: 11px;
-  transition: .4s;
-}
-
-.outline-button:hover {
-  background: var(--gold);
-  color: var(--deep-navy);
-}
-
 @keyframes appear {
   from {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* =========================
+   MAIN WEBSITE
+========================= */
+
+#mainWebsite {
+  display: none;
+  animation: appear 1.2s ease;
 }
 
 /* NAVIGATION */
@@ -182,12 +217,16 @@ nav {
   position: sticky;
   top: 0;
   z-index: 10;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   padding: 22px 8%;
-  background: rgba(13, 29, 49, .95);
+
+  background: rgba(13, 29, 49, .96);
   border-bottom: 1px solid rgba(216,194,154,.2);
+
   backdrop-filter: blur(12px);
 }
 
@@ -215,7 +254,75 @@ nav {
   color: var(--gold);
 }
 
-/* MEMORIES */
+/* =========================
+   PAGE 2: MUSIC
+========================= */
+
+#music {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #203c5b,
+      var(--navy) 75%
+    );
+}
+
+.music-card {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 35px;
+  padding: 45px 35px;
+
+  border: 1px solid rgba(216,194,154,.4);
+  background: rgba(255,255,255,.025);
+
+  transition: .4s;
+}
+
+.music-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.music-card h3 {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.music-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.music-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.music-note {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+/* =========================
+   PAGE 3: MEMORIES
+========================= */
 
 #memories {
   background: var(--deep-navy);
@@ -244,11 +351,13 @@ nav {
 .photo-note {
   color: var(--muted);
   font-size: 12px;
-  margin-top: 20px;
+  margin-top: 25px;
   letter-spacing: 1px;
 }
 
-/* LETTER */
+/* =========================
+   PAGE 4: LETTER
+========================= */
 
 #letter {
   background: var(--navy);
@@ -258,6 +367,7 @@ nav {
   max-width: 720px;
   margin: 50px auto 0;
   padding: 55px 45px;
+
   border: 1px solid rgba(216,194,154,.45);
   background: rgba(255,255,255,.025);
 }
@@ -282,7 +392,9 @@ nav {
   animation: appear 1s ease;
 }
 
-/* SECRET MESSAGE */
+/* =========================
+   PAGE 5: SECRET
+========================= */
 
 #secret {
   background: var(--deep-navy);
@@ -292,56 +404,33 @@ nav {
   max-width: 600px;
   margin: 40px auto 0;
   padding: 55px 30px;
+
   border: 1px solid rgba(216,194,154,.35);
 }
 
 .secret-message {
   display: none;
   margin-top: 30px;
+
   color: var(--gold);
   font-family: 'Playfair Display', serif;
   font-size: 27px;
   font-style: italic;
   line-height: 1.7;
+
   animation: appear 1s ease;
 }
 
-/* MUSIC */
-
-#music {
-  background: var(--navy);
-}
-
-.music-card {
-  max-width: 450px;
-  margin: 40px auto 0;
-  padding: 40px;
-  border: 1px solid rgba(216,194,154,.4);
-}
-
-.music-card h3 {
-  color: var(--gold);
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.music-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-audio {
-  width: 100%;
-}
-
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
   position: relative;
   z-index: 1;
   padding: 45px 20px;
   text-align: center;
+
   background: var(--deep-navy);
   border-top: 1px solid rgba(216,194,154,.2);
 }
@@ -357,9 +446,12 @@ footer span {
   color: var(--gold);
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
 
 @media (max-width: 700px) {
+
   nav {
     flex-direction: column;
     gap: 20px;
@@ -396,19 +488,33 @@ footer span {
     font-size: 11px;
     letter-spacing: 2px;
   }
+
+  .music-card {
+    padding: 35px 20px;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
 <!-- FLOATING PARTICLES -->
+
 <div class="particles" id="particles"></div>
 
-<!-- OPENING -->
+
+<!-- =========================
+     PAGE 1: OPENING
+========================= -->
+
 <section id="opening">
+
   <div class="opening-content">
-    <p class="eyebrow">A little corner · December 20, 2026</p>
+
+    <p class="eyebrow">
+      A little corner · December 20, 2026
+    </p>
 
     <h1 class="opening-title">
       Happy Birthday,<br>
@@ -420,196 +526,402 @@ footer span {
       and my favorite silly person.
     </p>
 
-    <button class="outline-button" onclick="enterWebsite()">
+    <button
+      class="outline-button"
+      onclick="enterWebsite()">
+
       EXPLORE THIS LITTLE PAGE ↓
+
     </button>
+
   </div>
+
 </section>
 
-<!-- MAIN WEBSITE -->
-<div id="mainWebsite" style="display:none;">
+
+<!-- =========================
+     MAIN WEBSITE
+========================= -->
+
+<div id="mainWebsite">
+
+
+<!-- NAVIGATION -->
 
 <nav>
-  <div class="nav-logo">A little corner.</div>
+
+  <div class="nav-logo">
+    A little corner.
+  </div>
 
   <div class="nav-links">
+
+    <a href="#music">Music</a>
     <a href="#memories">Memories</a>
     <a href="#letter">A Letter</a>
     <a href="#secret">Secret</a>
-    <a href="#music">Music</a>
+
   </div>
+
 </nav>
 
-<!-- MEMORIES -->
-<section id="memories">
-  <p class="eyebrow">01 / The good days</p>
-  <h2 class="section-title">Little memories.</h2>
+
+<!-- =========================
+     PAGE 2: MUSIC
+========================= -->
+
+
+<section id="music">
+
+  <p class="eyebrow">
+    02 / JUST PRESS PLAY
+  </p>
+
+  <h2 class="section-title">
+    Oh, this one's<br>
+    <i>for you.</i>
+  </h2>
 
   <p class="section-description">
-    A collection of moments that I wish I could keep
-    in a little box forever.
+    Found a song I wanted to share with you,
+    so here it is.
   </p>
 
   <div class="gold-line"></div>
 
-  <div class="gallery">
-    <img src="photo1.jpg" alt="Our memory 1">
-    <img src="photo2.jpg" alt="Our memory 2">
-    <img src="photo3.jpg" alt="Our memory 3">
-    <img src="photo4.jpg" alt="Our memory 4">
-    <img src="photo5.jpg" alt="Our memory 5">
-    <img src="photo6.jpg" alt="Our memory 6">
-  </div>
+  <div class="music-card">
 
-  <p class="photo-note">
-    EVERY PICTURE HAS A LITTLE STORY.
-  </p>
-</section>
+    <div class="music-icon">♫</div>
 
-<!-- LETTER -->
-<section id="letter">
-  <p class="eyebrow">02 / A few words for you</p>
-  <h2 class="section-title">Dear, Bagas.</h2>
-
-  <p class="section-description">
-    Some things are better written than left unsaid.
-  </p>
-
-  <div class="letter-card">
-    <h3>A letter for your new chapter.</h3>
-
-    <p class="letter-text">
-      Happy birthday, my favorite person.
-      
-      Today is a reminder of how grateful I am
-      that you exist and that our paths crossed.
+    <p class="eyebrow">
+      GIGI'S PICK
     </p>
 
-    <div id="letterContent">
-      <p class="letter-text">
-        I hope this new chapter brings you closer
-        to everything you've been working for.
+    <h3>A song for you.</h3>
 
-        Thank you for all the little things,
-        for your patience, your kindness,
-        and for making ordinary days feel special.
-
-        I hope you never stop growing into
-        the person you dream of becoming.
-
-        I'll always be rooting for you,
-        in every step you take.
-
-        With love,
-        Gigi.
-      </p>
-    </div>
-
-    <button class="outline-button" onclick="toggleLetter()" id="letterButton">
-      READ MY LETTER
-    </button>
-  </div>
-</section>
-
-<!-- SECRET -->
-<section id="secret">
-  <p class="eyebrow">03 / Just between us</p>
-  <h2 class="section-title">One little secret.</h2>
-
-  <p class="section-description">
-    There's something I've been saving just for you.
-  </p>
-
-  <div class="secret-box">
-    <p class="eyebrow">A message for Bagas</p>
-
-    <button class="outline-button" onclick="revealSecret()">
-      OPEN YOUR SECRET MESSAGE
-    </button>
-
-    <div class="secret-message" id="secretMessage">
-      "Kamulah timurku, sayang."
-      <br><br>
-      And I'll keep finding my way back
-      to the little things that make us, us.
-    </div>
-  </div>
-</section>
-
-<!-- MUSIC -->
-<section id="music">
-  <p class="eyebrow">04 / Press play</p>
-  <h2 class="section-title">A song for you.</h2>
-
-  <p class="section-description">
-    A little soundtrack for this little corner of ours.
-  </p>
-
-  <div class="music-card">
-    <h3>Our little soundtrack.</h3>
-    <p>Something to listen to while you're here.</p>
+    <p>
+      No big reason. I just thought
+      you'd like this one.
+    </p>
 
     <audio controls>
       <source src="music.mp3" type="audio/mpeg">
       Your browser does not support audio.
     </audio>
+
+    <p class="music-note">
+      okay, enjoy listening!
+    </p>
+
   </div>
+
 </section>
 
+
+  </div>
+
+  <button
+    class="outline-button"
+    onclick="goTo('memories')">
+
+    CONTINUE TO OUR MEMORIES →
+
+  </button>
+
+</section>
+
+
+<!-- =========================
+     PAGE 3: MEMORIES
+========================= -->
+
+<section id="memories">
+
+  <p class="eyebrow">
+    03 / The good days
+  </p>
+
+  <h2 class="section-title">
+    Little memories.
+  </h2>
+
+  <p class="section-description">
+    A collection of moments that I wish
+    I could keep in a little box forever.
+  </p>
+
+  <div class="gold-line"></div>
+
+  <div class="gallery">
+
+    <img src="photo1.jpg" alt="Our memory 1">
+
+    <img src="photo2.jpg" alt="Our memory 2">
+
+    <img src="photo3.jpg" alt="Our memory 3">
+
+    <img src="photo4.jpg" alt="Our memory 4">
+
+    <img src="photo5.jpg" alt="Our memory 5">
+
+    <img src="photo6.jpg" alt="Our memory 6">
+
+  </div>
+
+  <p class="photo-note">
+    EVERY PICTURE HAS A LITTLE STORY.
+  </p>
+
+  <button
+    class="outline-button"
+    onclick="goTo('letter')">
+
+    A FEW WORDS FOR YOU →
+
+  </button>
+
+</section>
+
+
+<!-- =========================
+     PAGE 4: LETTER
+========================= -->
+
+<section id="letter">
+
+  <p class="eyebrow">
+    04 / A few words for you
+  </p>
+
+  <h2 class="section-title">
+    Dear, Bagas.
+  </h2>
+
+  <p class="section-description">
+    Some things are better written
+    than left unsaid.
+  </p>
+
+  <div class="letter-card">
+
+    <h3>
+      A letter for your new chapter.
+    </h3>
+
+    <p class="letter-text">
+Happy birthday, my favorite person.
+
+Today is a reminder of how grateful
+I am that you exist and that our
+paths crossed.
+    </p>
+
+    <div id="letterContent">
+
+      <p class="letter-text">
+I hope this new chapter brings you closer
+to everything you've been working for.
+
+Thank you for all the little things,
+for your patience, your kindness,
+and for making ordinary days feel special.
+
+I hope you never stop growing into
+the person you dream of becoming.
+
+I'll always be rooting for you,
+in every step you take.
+
+With love,
+Gigi.
+      </p>
+
+    </div>
+
+    <button
+      class="outline-button"
+      onclick="toggleLetter()"
+      id="letterButton">
+
+      READ MY LETTER
+
+    </button>
+
+  </div>
+
+  <button
+    class="outline-button"
+    onclick="goTo('secret')">
+
+    ONE LAST THING →
+
+  </button>
+
+</section>
+
+
+<!-- =========================
+     PAGE 5: SECRET
+========================= -->
+
+<section id="secret">
+
+  <p class="eyebrow">
+    05 / Just between us
+  </p>
+
+  <h2 class="section-title">
+    One little secret.
+  </h2>
+
+  <p class="section-description">
+    There's something I've been saving
+    just for you.
+  </p>
+
+  <div class="secret-box">
+
+    <p class="eyebrow">
+      A message for Bagas
+    </p>
+
+    <button
+      class="outline-button"
+      onclick="revealSecret()">
+
+      OPEN YOUR SECRET MESSAGE
+
+    </button>
+
+    <div
+      class="secret-message"
+      id="secretMessage">
+
+      "Kamulah timurku, sayang."
+
+      <br><br>
+
+      And I'll keep finding my way back
+      to the little things that make us, us.
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
-  <p>MADE WITH <span>LOVE</span>, JUST FOR YOU.</p>
-  <p>GIGI × BAGAS · 2026</p>
+
+  <p>
+    MADE WITH <span>LOVE</span>, JUST FOR YOU.
+  </p>
+
+  <p>
+    GIGI × BAGAS · 2026
+  </p>
+
 </footer>
 
 </div>
 
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script>
 
 // ENTER WEBSITE
+
 function enterWebsite() {
+
+  const opening = document.getElementById("opening");
   const main = document.getElementById("mainWebsite");
 
+  opening.style.display = "none";
   main.style.display = "block";
 
-  document.getElementById("memories").scrollIntoView({
+  document.getElementById("music").scrollIntoView({
+    behavior: "instant"
+  });
+
+}
+
+
+// NAVIGATION BETWEEN SECTIONS
+
+function goTo(sectionId) {
+
+  document.getElementById(sectionId).scrollIntoView({
     behavior: "smooth"
   });
+
 }
 
-// LETTER INTERACTION
+
+// INTERACTIVE LETTER
+
 function toggleLetter() {
-  const content = document.getElementById("letterContent");
-  const button = document.getElementById("letterButton");
+
+  const content =
+    document.getElementById("letterContent");
+
+  const button =
+    document.getElementById("letterButton");
 
   if (content.style.display === "block") {
+
     content.style.display = "none";
     button.innerText = "READ MY LETTER";
+
   } else {
+
     content.style.display = "block";
     button.innerText = "CLOSE LETTER";
+
   }
+
 }
+
 
 // SECRET MESSAGE
+
 function revealSecret() {
-  const message = document.getElementById("secretMessage");
+
+  const message =
+    document.getElementById("secretMessage");
 
   message.style.display = "block";
+
 }
 
+
 // FLOATING PARTICLES
-const particleContainer = document.getElementById("particles");
+
+const particleContainer =
+  document.getElementById("particles");
 
 for (let i = 0; i < 25; i++) {
-  const particle = document.createElement("div");
+
+  const particle =
+    document.createElement("div");
 
   particle.classList.add("particle");
 
-  particle.style.left = Math.random() * 100 + "%";
-  particle.style.animationDelay = Math.random() * 12 + "s";
-  particle.style.animationDuration = (8 + Math.random() * 10) + "s";
+  particle.style.left =
+    Math.random() * 100 + "%";
+
+  particle.style.animationDelay =
+    Math.random() * 12 + "s";
+
+  particle.style.animationDuration =
+    (8 + Math.random() * 10) + "s";
 
   particleContainer.appendChild(particle);
+
 }
 
 </script>
