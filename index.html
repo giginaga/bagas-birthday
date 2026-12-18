@@ -964,5 +964,109 @@ to annoy for the rest of my life (if u'll let me) hehe 🤓🤓♥️♾️</p>
   <div class="study-grid">
 
     <article class="study-card">
-      <div class="study-placeholder
+      <div class="study-placeholder">a face that makes me laugh</div>
+      <p class="study-number">01 / THE FUNNY ONE</p>
+      <h3>Selalu ada lucunya.</h3>
+      <p>Kamu punya cara sendiri buat bikin sesuatu jadi lucu, bahkan di saat kamu nggak sedang berusaha melucu. Kadang tingkahmu memang di luar dugaan, tapi justru itu yang bikin hari-hari jadi lebih seru.</p>
+    </article>
 
+    <article class="study-card">
+      <div class="study-placeholder">someone who makes an effort</div>
+      <p class="study-number">02 / THE EFFORT</p>
+      <h3>Soal usaha.</h3>
+      <p>Aku tahu kamu bukan orang yang cuma berhenti di kata-kata. Ada banyak hal yang kamu coba usahakan, bahkan mungkin ada beberapa yang nggak selalu aku lihat secara langsung. Tapi bukan berarti aku nggak menghargainya.</p>
+    </article>
+
+    <article class="study-card">
+      <div class="study-placeholder">still trying, always</div>
+      <p class="study-number">03 / ALWAYS TRYING</p>
+      <h3>Nggak berhenti mencoba.</h3>
+      <p>Aku suka bagaimana kamu tetap mencari cara untuk mengusahakan hal-hal yang penting buatmu. Kamu mungkin nggak selalu punya semua jawabannya, tapi aku tahu kamu mau mencoba.</p>
+    </article>
+
+  </div>
+
+  <p class="study-ending">Dan mungkin masih banyak hal tentang kamu yang belum sempat aku tulis di sini. Tapi semoga kamu tahu, ada banyak hal dari dirimu yang selalu aku perhatikan.</p>
+
+  <button class="paper-button" onclick="goTo('secret')">ONE LAST THING →</button>
+</section>
+
+<!-- SECRET -->
+<section id="secret">
+  <span class="section-index" style="color:rgba(243,238,229,.45)">07 / 07</span>
+  <p class="eyebrow">07 / JUST BETWEEN US</p>
+  <h2 class="section-title">One little secret.</h2>
+  <p class="section-description">There's something I've been saving just for you.</p>
+
+  <div class="secret-box">
+    <p class="eyebrow">just one more thing before u go</p>
+
+    <button class="paper-button" onclick="revealSecret()">OPEN THIS</button>
+
+    <div class="secret-message" id="secretMessage">
+      I'm really glad it's you.<br><br>
+      And I'll keep finding my way back.<br>
+      to the little things that make us, us.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>MADE WITH <span>LOVE</span>, I LOVE YOU.</p>
+  <p>Made by Gigi · 2026</p>
+</footer>
+</div>
+
+<script>
+function enterWebsite() {
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("mainWebsite").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function goTo(sectionId) {
+  const target = document.getElementById(sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function toggleLetter() {
+  const content = document.getElementById("letterContent");
+  const button = document.getElementById("letterButton");
+  const isOpen = content.style.display === "block";
+
+  content.style.display = isOpen ? "none" : "block";
+  button.innerText = isOpen ? "READ THIS" : "CLOSE LETTER";
+}
+
+function revealSecret() {
+  document.getElementById("secretMessage").style.display = "block";
+}
+
+const bgMusic = document.getElementById("bgMusic");
+const audioStatus = document.getElementById("audioStatus");
+
+if (bgMusic) {
+  bgMusic.addEventListener("error", () => {
+    audioStatus.style.display = "block";
+    audioStatus.textContent = "music.mp3 gagal dimuat (cek nama file di repo & commit ulang).";
+  });
+}
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 18; i++) {
+  const particle = document.createElement("div");
+
+  particle.classList.add("particle");
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDelay = Math.random() * 13 + "s";
+  particle.style.animationDuration = (9 + Math.random() * 11) + "s";
+
+  particleContainer.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
