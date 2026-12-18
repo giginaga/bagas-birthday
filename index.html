@@ -1,37 +1,108 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Bagas!</title>
+    <title>For Bagas — A Special Day</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #101B32;
+            min-height: 100vh;
+            background: #101B32;
             color: #F3EFE6;
             font-family: Georgia, serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            padding-top: 150px;
+            overflow: hidden;
+        }
+
+        .welcome {
+            animation: fadeIn 2s ease forwards;
+            padding: 30px;
+        }
+
+        .small-title {
+            color: #B9A477;
+            letter-spacing: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
         }
 
         h1 {
-            color: #F3EFE6;
-            font-size: 42px;
+            font-size: clamp(38px, 7vw, 68px);
+            font-weight: normal;
+            margin-bottom: 20px;
         }
 
         p {
-            color: #B9A477;
-            font-size: 18px;
+            color: #D0D2D8;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        button {
+            margin-top: 35px;
+            padding: 14px 35px;
+            background: transparent;
+            border: 1px solid #B9A477;
+            color: #F3EFE6;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: 0.4s;
+        }
+
+        button:hover {
+            background: #B9A477;
+            color: #101B32;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Happy Birthday, Bagas!</h1>
-    <p>A little website made just for you.</p>
+    <main class="welcome">
+        <div class="small-title">A little something for you</div>
+
+        <h1>Happy Birthday, Bagas.</h1>
+
+        <p>
+            A collection of moments,<br>
+            memories, and everything in between.
+        </p>
+
+        <button onclick="showMessage()">
+            OPEN YOUR GIFT
+        </button>
+    </main>
+
+    <script>
+        function showMessage() {
+            alert("This little space was made just for you. Happy Birthday!");
+        }
+    </script>
 
 </body>
 </html>
