@@ -1,936 +1,376 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f3eee5">
+
 <title>Happy Birthday, Bagas</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --paper: #f3eee5;
-  --paper-light: #fbf8f1;
-  --ink: #292923;
-  --muted: #77736b;
-  --navy: #263f57;
-  --blue: #58748b;
-  --terracotta: #a96f59;
-  --taupe: #b7a18a;
-  --line: rgba(48, 49, 43, .17);
-  --tape: rgba(211, 190, 151, .62);
-}
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Lato', sans-serif;
-  overflow-x: hidden;
-  background-image: radial-gradient(rgba(68, 58, 43, .055) .65px, transparent .65px);
-  background-size: 6px 6px;
+  background: #f3eee5;
+  color: #39342e;
+  font-family: 'DM Sans', sans-serif;
 }
 
-h1, h2, h3 {
+section {
+  min-height: 100vh;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a18c75;
+  margin-bottom: 25px;
+}
+
+h1, h2 {
   font-family: 'Playfair Display', serif;
   font-weight: 400;
 }
 
-button {
-  font-family: 'Lato', sans-serif;
-  cursor: pointer;
+h1 {
+  font-size: clamp(48px, 9vw, 100px);
+  line-height: 1.1;
 }
 
-img {
-  max-width: 100%;
+h2 {
+  font-size: clamp(35px, 6vw, 58px);
+  margin-bottom: 25px;
 }
 
-.particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 20;
+h2 i, h1 i {
+  color: #a18c75;
 }
 
-.particle {
-  position: absolute;
-  bottom: -20px;
-  width: 4px;
-  height: 4px;
-  background: var(--terracotta);
-  border-radius: 50%;
-  opacity: 0;
-  animation: floatUp 13s linear infinite;
+.description {
+  max-width: 470px;
+  line-height: 1.9;
+  font-size: 13px;
+  color: #82776b;
+  margin-top: 20px;
 }
 
-@keyframes floatUp {
-  0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: .35; }
-  80% { opacity: .2; }
-  100% { transform: translateY(-110vh); opacity: 0; }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-section {
-  position: relative;
-  z-index: 1;
-  padding: 110px 8%;
-  text-align: center;
-  scroll-margin-top: 85px;
-}
-
-.eyebrow {
-  font-family: 'DM Mono', monospace;
+.btn {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 14px 30px;
+  border: 1px solid #b6a58f;
+  color: #5b5045;
+  text-decoration: none;
   font-size: 10px;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 22px;
+  transition: .3s;
 }
 
-.section-title {
-  font-size: clamp(38px, 6vw, 66px);
-  line-height: 1.12;
+.btn:hover {
+  background: #b6a58f;
+  color: white;
+}
+
+/* HOME */
+
+#home {
+  background: #f3eee5;
+}
+
+/* NOTE */
+
+#note {
+  background: #eae1d5;
+}
+
+.note-box {
+  max-width: 580px;
+  line-height: 2.1;
+  font-size: 14px;
+  color: #6f6459;
+  text-align: left;
+}
+
+.note-box p {
   margin-bottom: 20px;
 }
 
-.section-title i {
-  color: var(--navy);
-}
+/* PHOTO GALLERY */
 
-.section-description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 540px;
-  margin: auto;
-}
-
-.section-index {
-  position: absolute;
-  top: 35px;
-  right: 8%;
-  color: rgba(41,41,35,.38);
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.rule {
-  width: 48px;
-  height: 1px;
-  background: var(--terracotta);
-  margin: 28px auto;
-}
-
-.paper-button {
-  display: inline-block;
-  margin-top: 32px;
-  padding: 14px 25px;
-  border: 1px solid var(--navy);
-  background: transparent;
-  color: var(--navy);
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  transition: .3s;
-  position: relative;
-}
-
-.paper-button:hover {
-  background: var(--navy);
-  color: var(--paper-light);
-  transform: translateY(-3px);
-}
-
-/* OPENING */
-
-#opening {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 30px;
-  background: var(--paper);
-}
-
-.opening-frame {
-  width: min(100%, 760px);
-  padding: 75px 30px 65px;
-  border: 1px solid var(--line);
-  outline: 1px solid rgba(41,41,35,.08);
-  outline-offset: 8px;
-  position: relative;
-  background: rgba(251,248,241,.65);
-  animation: appear 1.4s ease both;
-}
-
-.opening-frame::before,
-.opening-frame::after {
-  content: "";
-  position: absolute;
-  width: 92px;
-  height: 24px;
-  background: var(--tape);
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-}
-
-.opening-frame::after {
-  width: 58px;
-  height: 17px;
-  top: auto;
-  bottom: -8px;
-  left: 82%;
-  transform: rotate(3deg);
-}
-
-.opening-date {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--terracotta);
-  margin-bottom: 28px;
-}
-
-.opening-title {
-  font-size: clamp(48px, 9vw, 96px);
-  color: var(--navy);
-  line-height: 1.05;
-  margin-bottom: 25px;
-}
-
-.opening-title i {
-  color: var(--terracotta);
-}
-
-.opening-subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 2px;
-  line-height: 2;
-  text-transform: uppercase;
-}
-
-/* MAIN + NAV */
-
-#mainWebsite {
-  display: none;
-  animation: appear 1s ease;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 17px 8%;
-  background: rgba(243,238,229,.94);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-
-.nav-logo {
-  font-family: 'Playfair Display', serif;
-  color: var(--navy);
-  font-size: 21px;
-  font-style: italic;
-}
-
-.nav-links {
-  display: flex;
-  gap: 20px;
-}
-
-.nav-links a {
-  color: var(--muted);
-  text-decoration: none;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: .25s;
-}
-
-.nav-links a:hover {
-  color: var(--terracotta);
-}
-
-/* LETTER */
-
-#letter {
-  background: #e9e1d5;
-}
-
-.letter-card {
-  max-width: 710px;
-  margin: 48px auto 0;
-  padding: 55px 55px 48px;
-  background: var(--paper-light);
-  text-align: left;
-  position: relative;
-  box-shadow: 0 12px 35px rgba(55,45,32,.08);
-  background-image: repeating-linear-gradient(transparent 0, transparent 35px, rgba(88,116,139,.10) 36px);
-}
-
-.letter-card::before {
-  content: "A NOTE FOR YOU";
-  position: absolute;
-  top: -12px;
-  left: 35px;
-  padding: 7px 13px;
-  background: var(--terracotta);
-  color: white;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-.letter-card h3 {
-  color: var(--navy);
-  font-size: 30px;
-  margin-bottom: 25px;
-}
-
-.letter-text {
-  color: #56534d;
-  font-size: 14px;
-  line-height: 2.25;
-  text-align: left;
-  white-space: pre-line;
-  margin-bottom: 22px;
-}
-
-.letter-signature {
-  color: var(--terracotta);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  text-align: left;
-  line-height: 2;
-}
-
-#letterContent {
-  display: none;
-  margin-top: 24px;
-  animation: appear .8s ease;
-}
-
-/* CAMERA ROLL */
-
-#memories {
-  background: #e9e1d5;
+#gallery {
+  background: #f3eee5;
 }
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-  max-width: 780px;
-  margin: 55px auto 0;
-  align-items: center;
-}
-
-.photo-frame {
-  background: var(--paper-light);
-  padding: 10px 10px 34px;
-  box-shadow: 0 8px 18px rgba(48,40,30,.12);
-  position: relative;
-  transition: .35s;
-}
-
-.photo-frame:nth-child(odd) {
-  transform: rotate(-2deg);
-}
-
-.photo-frame:nth-child(even) {
-  transform: rotate(2deg) translateY(12px);
-}
-
-.photo-frame:hover {
-  transform: rotate(0) translateY(-7px);
-  z-index: 2;
-}
-
-.photo-frame::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 38%;
-  width: 65px;
-  height: 19px;
-  background: var(--tape);
-  transform: rotate(-3deg);
-  z-index: 2;
+  gap: 18px;
+  width: 100%;
+  max-width: 750px;
+  margin-top: 30px;
 }
 
 .gallery img {
-  display: block;
   width: 100%;
-  height: 340px;
+  height: 310px;
   object-fit: cover;
+  display: block;
+  transition: .4s;
 }
 
-.photo-label {
-  position: absolute;
-  bottom: 10px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #77736b;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 12px;
-}
-
-.photo-note {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 38px;
-  letter-spacing: 1px;
+.gallery img:hover {
+  transform: scale(1.02);
 }
 
 /* ABOUT YOU */
 
-#study {
-  background: var(--paper);
+#about {
+  background: #eae1d5;
 }
 
-.study-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  max-width: 1080px;
-  margin: 55px auto 0;
-  text-align: left;
+.about-text {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 2.1;
+  color: #74695d;
 }
 
-.study-card {
-  padding: 35px 25px 35px;
-  background: var(--paper-light);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 20px rgba(48,40,30,.06);
-  transition: .35s;
+/* ENDING */
+
+#ending {
+  background: #f3eee5;
 }
-
-.study-card:nth-child(2) {
-  transform: translateY(16px) rotate(1deg);
-}
-
-.study-card:nth-child(1) {
-  transform: rotate(-1deg);
-}
-
-.study-card:nth-child(3) {
-  transform: rotate(1.5deg);
-}
-
-.study-card:hover {
-  transform: translateY(-7px) rotate(0);
-}
-
-.study-number {
-  color: var(--terracotta);
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  margin: 0 5px 16px;
-}
-
-.study-card h3 {
-  color: var(--navy);
-  font-size: 25px;
-  margin: 0 5px 14px;
-}
-
-.study-card p:not(.study-number) {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-  margin: 0 5px;
-}
-
-.study-ending {
-  color: var(--terracotta);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.8;
-  max-width: 650px;
-  margin: 60px auto 0;
-}
-
-/* SECRET */
-
-#secret {
-  background: var(--navy);
-  color: var(--paper);
-}
-
-#secret .eyebrow {
-  color: #dfc7a8;
-}
-
-#secret .section-title i {
-  color: #dfc7a8;
-}
-
-#secret .section-description {
-  color: #d0d2d0;
-}
-
-.secret-box {
-  max-width: 600px;
-  margin: 42px auto 0;
-  padding: 55px 30px;
-  border: 1px solid rgba(243,238,229,.35);
-  position: relative;
-  background: rgba(255,255,255,.035);
-}
-
-.secret-box::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 43%;
-  width: 85px;
-  height: 20px;
-  background: var(--tape);
-  transform: rotate(-2deg);
-}
-
-.secret-box .eyebrow {
-  color: #dfc7a8;
-}
-
-#secret .paper-button {
-  border-color: #dfc7a8;
-  color: var(--paper);
-}
-
-#secret .paper-button:hover {
-  background: #dfc7a8;
-  color: var(--navy);
-}
-
-.secret-message {
-  display: none;
-  margin-top: 30px;
-  color: #f0d8bb;
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  font-style: italic;
-  line-height: 1.7;
-  animation: appear .8s ease;
-}
-
-/* FOOTER */
 
 footer {
-  position: relative;
-  z-index: 1;
-  padding: 42px 20px;
-  text-align: center;
-  background: #e9e1d5;
-  border-top: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a18c75;
+  margin-top: 70px;
 }
 
-footer p {
-  color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 1.7px;
-  line-height: 2.2;
-}
-
-footer span {
-  color: var(--terracotta);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 760px) {
-  nav {
-    flex-direction: column;
-    gap: 13px;
-    padding: 15px 5%;
-  }
-
-  .nav-links {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .nav-links a {
-    font-size: 8px;
-  }
+@media (max-width: 600px) {
 
   section {
-    padding: 82px 7%;
-  }
-
-  .section-index {
-    top: 25px;
-    right: 7%;
-  }
-
-  .opening-frame {
-    padding: 65px 20px 55px;
-  }
-
-  .opening-subtitle {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-  }
-
-  .letter-card {
-    padding: 45px 25px 35px;
+    padding: 80px 7%;
   }
 
   .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 17px;
+    gap: 10px;
   }
 
   .gallery img {
-    height: 230px;
+    height: 210px;
   }
 
-  .study-grid {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    gap: 25px;
+  .note-box {
+    font-size: 13px;
   }
 
-  .study-card:nth-child(n) {
-    transform: none;
-  }
-
-  .study-card:hover {
-    transform: translateY(-5px);
-  }
-
-  .secret-box {
-    padding: 45px 20px;
-  }
 }
 
-@media (max-width: 390px) {
-  .gallery {
-    gap: 12px;
-  }
-
-  .gallery img {
-    height: 185px;
-  }
-
-  .nav-links {
-    gap: 9px;
-  }
-
-  .nav-links a {
-    font-size: 7.5px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
 </style>
 </head>
 
 <body>
 
-<div class="particles" id="particles"></div>
+<!-- HOME -->
 
-<!-- OPENING -->
+<section id="home">
 
-<section id="opening">
-  <div class="opening-frame">
-    <p class="opening-date">DECEMBER 20, 2026 · A LITTLE SOMETHING FOR YOU</p>
-
-    <h1 class="opening-title">
-      Happy Birthday,<br><i>Bagas.</i>
-    </h1>
-
-    <p class="opening-subtitle">
-      Enter at ur own risk,<br>
-      you might smile a little :3
-    </p>
-
-    <button class="paper-button" onclick="enterWebsite()">
-      OPEN YOUR LITTLE SCRAPBOOK ↓
-    </button>
-  </div>
-</section>
-
-<div id="mainWebsite">
-
-<!-- NAVIGATION -->
-
-<nav>
-  <div class="nav-logo">Made by Gigi.</div>
-
-  <div class="nav-links">
-    <a href="#letter">A Letter</a>
-    <a href="#memories">Camera Roll</a>
-    <a href="#study">About You</a>
-    <a href="#secret">Secret</a>
-  </div>
-</nav>
-
-<!-- LETTER -->
-
-<section id="letter">
-  <span class="section-index">02 / 05</span>
-
-  <p class="eyebrow">02 / A FEW WORDS FOR YOU</p>
-
-  <h2 class="section-title">Dear, Bagas.</h2>
-
-  <p class="section-description">
-    Some things are better written than left unsaid.
+  <p class="eyebrow">
+    December 20 — A day for you
   </p>
 
-  <div class="letter-card">
-    <h3>A little note for u</h3>
+  <h1>
+    Happy Birthday,<br>
+    <i>Bagas.</i>
+  </h1>
 
-    <p class="letter-text">happy birthday, bagasagol 😆
+  <p class="description">
+    A little something made with love,
+    and a whole lot of thoughts about you.
+  </p>
 
-hope ykno that i love u so much, with every ounce of my being.
-thanku for being alive & for choosing me to be ur gf yayay!</p>
+  <a href="#note" class="btn">
+    Start here
+  </a>
 
-    <div id="letterContent">
-
-      <p class="letter-text">ikno life hasnt always been the easiest on u, and ikno there are things ure still figuring out along the way.
-
-but i hope u know how much i admire u, for the way u keep going despite everything and for the person u've become today.</p>
-
-      <p class="letter-text">thanku 4 making me feel like i dont hv to rush anything.
-im really glad it's u i've been going through all the confusing days,
-the silly arguments, and everything in between with.</p>
-
-      <p class="letter-text">i love u, bagas. so so much. happy birthday to my favorite person
-to annoy for the rest of my life (if u'll let me) hehe 🤓🤓♥️♾️</p>
-
-      <p class="letter-signature">
-        With love,<br>Gigi.
-      </p>
-
-    </div>
-
-    <button class="paper-button" onclick="toggleLetter()" id="letterButton">
-      READ THIS
-    </button>
-  </div>
-
-  <button class="paper-button" onclick="goTo('memories')">
-    KEEP GOING →
-  </button>
 </section>
 
-<!-- CAMERA ROLL -->
 
-<section id="memories">
-  <span class="section-index">03 / 05</span>
+<!-- NOTE -->
 
-  <p class="eyebrow">03 / OUR CAMERA ROLL</p>
+<section id="note">
 
-  <h2 class="section-title">
-    Silly snapshots,<br><i>and silly u.</i>
+  <p class="eyebrow">
+    01 / A little note
+  </p>
+
+  <h2>
+    First things <i>first.</i>
   </h2>
 
-  <p class="section-description">
-    Just proof of how fun u make things.
+  <div class="note-box">
+
+    <p>
+      Happy birthday, sayang.
+    </p>
+
+    <p>
+      I hope this new chapter brings you
+      closer to everything you've been
+      working for. I hope you get to
+      experience more things, meet good
+      people, and find happiness in even
+      the smallest moments.
+    </p>
+
+    <p>
+      Thank you for being you, for all
+      the little things you do, and for
+      making ordinary days feel a little
+      more special.
+    </p>
+
+    <p>
+      I'm always rooting for you.
+    </p>
+
+  </div>
+
+  <a href="#gallery" class="btn">
+    Keep going
+  </a>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+  <p class="eyebrow">
+    02 / Our camera's POV
   </p>
 
-  <div class="rule"></div>
+  <h2>
+    A few of <i>us.</i>
+  </h2>
+
+  <p class="description">
+    Four little frames, countless things
+    behind them.
+  </p>
 
   <div class="gallery">
 
-    <div class="photo-frame">
-      <img src="./photo1.jpg" alt="Our memory 1">
-      <span class="photo-label">little moment no. 01</span>
-    </div>
+    <img src="images/foto1.jpg" alt="Our photo 1">
 
-    <div class="photo-frame">
-      <img src="./photo2.jpg" alt="Our memory 2">
-      <span class="photo-label">little moment no. 02</span>
-    </div>
+    <img src="images/foto2.jpg" alt="Our photo 2">
 
-    <div class="photo-frame">
-      <img src="./photo3.jpg" alt="Our memory 3">
-      <span class="photo-label">little moment no. 03</span>
-    </div>
+    <img src="images/foto3.jpg" alt="Our photo 3">
 
-    <div class="photo-frame">
-      <img src="./photo4.jpg" alt="Our memory 4">
-      <span class="photo-label">little moment no. 04</span>
-    </div>
+    <img src="images/foto4.jpg" alt="Our photo 4">
 
   </div>
 
-  <p class="photo-note">
-    Glad I have all these with u.
-  </p>
+  <a href="#about" class="btn">
+    Next page
+  </a>
 
-  <button class="paper-button" onclick="goTo('study')">
-    A LITTLE ABOUT YOU →
-  </button>
 </section>
+
 
 <!-- ABOUT YOU -->
 
-<section id="study">
-  <span class="section-index">04 / 05</span>
+<section id="about">
 
-  <p class="eyebrow">04 / THROUGH MY EYES</p>
+  <p class="eyebrow">
+    03 / A little appreciation
+  </p>
 
-  <h2 class="section-title">
-    Tentang kamu,<br><i>Bagas.</i>
+  <h2>
+    About <i>you.</i>
   </h2>
 
-  <p class="section-description">
-    Beberapa hal kecil yang menurutku paling menggambarkan kamu.
+  <p class="about-text">
+    There's something about the way you
+    notice little things, the way you
+    care, and the way you keep going
+    even when things aren't always easy.
+
+    <br><br>
+
+    I hope you never forget how much
+    potential you have. Keep growing,
+    keep learning, and keep becoming
+    someone you're proud of.
+
+    <br><br>
+
+    And please, don't ever lose the
+    little things that make you,
+    you.
   </p>
 
-  <div class="study-grid">
+  <a href="#ending" class="btn">
+    One last thing
+  </a>
 
-    <article class="study-card">
-      <p class="study-number">01 / THE FUNNY ONE</p>
-      <h3>Selalu ada lucunya.</h3>
-      <p>Kamu punya cara sendiri buat bikin sesuatu jadi lucu, bahkan di saat kamu nggak sedang berusaha melucu. Kadang tingkahmu memang di luar dugaan, tapi justru itu yang bikin hari-hari jadi lebih seru.</p>
-    </article>
-
-    <article class="study-card">
-      <p class="study-number">02 / THE EFFORT</p>
-      <h3>Soal usaha.</h3>
-      <p>Aku tahu kamu bukan orang yang cuma berhenti di kata-kata. Ada banyak hal yang kamu coba usahakan, bahkan mungkin ada beberapa yang nggak selalu aku lihat secara langsung. Tapi bukan berarti aku nggak menghargainya.</p>
-    </article>
-
-    <article class="study-card">
-      <p class="study-number">03 / ALWAYS TRYING</p>
-      <h3>Nggak berhenti mencoba.</h3>
-      <p>Aku suka bagaimana kamu tetap mencari cara untuk mengusahakan hal-hal yang penting buatmu. Kamu mungkin nggak selalu punya semua jawabannya, tapi aku tahu kamu mau mencoba.</p>
-    </article>
-
-  </div>
-
-  <p class="study-ending">
-    Dan mungkin masih banyak hal tentang kamu yang belum sempat aku tulis di sini. Tapi semoga kamu tahu, ada banyak hal dari dirimu yang selalu aku perhatikan.
-  </p>
-
-  <button class="paper-button" onclick="goTo('secret')">
-    ONE LAST THING →
-  </button>
 </section>
 
-<!-- SECRET -->
 
-<section id="secret">
-  <span class="section-index" style="color:rgba(243,238,229,.45)">05 / 05</span>
+<!-- ENDING -->
 
-  <p class="eyebrow">05 / JUST BETWEEN US</p>
+<section id="ending">
 
-  <h2 class="section-title">One little secret.</h2>
-
-  <p class="section-description">
-    There's something I've been saving just for you.
+  <p class="eyebrow">
+    04 / Just for you
   </p>
 
-  <div class="secret-box">
+  <h2>
+    Here's to <i>you.</i>
+  </h2>
 
-    <p class="eyebrow">just one more thing before u go</p>
+  <p class="description">
+    To more birthdays, more laughter,
+    more silly moments, and more
+    memories waiting to happen.
 
-    <button class="paper-button" onclick="revealSecret()">
-      OPEN THIS
-    </button>
+    <br><br>
 
-    <div class="secret-message" id="secretMessage">
-      I'm really glad it's you.<br><br>
-      And I'll keep finding my way back.<br>
-      to the little things that make us, us.
-    </div>
+    I'm glad I get to know you,
+    Bagas. Happy birthday once again.
+  </p>
 
-  </div>
+  <footer>
+    MADE WITH LOVE — GIGI
+  </footer>
+
 </section>
-
-<!-- FOOTER -->
-
-<footer>
-  <p>MADE WITH <span>LOVE</span>, I LOVE YOU.</p>
-  <p>Made by Gigi · 2026</p>
-</footer>
-
-</div>
-
-<script>
-
-function enterWebsite() {
-  document.getElementById("opening").style.display = "none";
-  document.getElementById("mainWebsite").style.display = "block";
-  window.scrollTo(0, 0);
-}
-
-function goTo(sectionId) {
-  const target = document.getElementById(sectionId);
-
-  if (target) {
-    target.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-function toggleLetter() {
-  const content = document.getElementById("letterContent");
-  const button = document.getElementById("letterButton");
-
-  const isOpen = content.style.display === "block";
-
-  content.style.display = isOpen ? "none" : "block";
-  button.innerText = isOpen ? "READ THIS" : "CLOSE LETTER";
-}
-
-function revealSecret() {
-  document.getElementById("secretMessage").style.display = "block";
-}
-
-const particleContainer = document.getElementById("particles");
-
-for (let i = 0; i < 18; i++) {
-  const particle = document.createElement("div");
-
-  particle.classList.add("particle");
-  particle.style.left = Math.random() * 100 + "%";
-  particle.style.animationDelay = Math.random() * 13 + "s";
-  particle.style.animationDuration = (9 + Math.random() * 11) + "s";
-
-  particleContainer.appendChild(particle);
-}
-
-</script>
 
 </body>
 </html>
