@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -74,20 +75,15 @@ img {
 }
 
 @keyframes floatUp {
-  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  0% { transform: translateY(0); opacity: 0; }
   20% { opacity: .35; }
   80% { opacity: .2; }
-  100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; }
+  100% { transform: translateY(-110vh); opacity: 0; }
 }
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes drift {
-  0%, 100% { transform: rotate(-3deg) translateY(0); }
-  50% { transform: rotate(-1deg) translateY(-7px); }
 }
 
 section {
@@ -163,6 +159,7 @@ section {
 }
 
 /* OPENING */
+
 #opening {
   min-height: 100vh;
   display: flex;
@@ -186,7 +183,7 @@ section {
 
 .opening-frame::before,
 .opening-frame::after {
-  content: " ";
+  content: "";
   position: absolute;
   width: 92px;
   height: 24px;
@@ -233,6 +230,7 @@ section {
 }
 
 /* MAIN + NAV */
+
 #mainWebsite {
   display: none;
   animation: appear 1s ease;
@@ -277,80 +275,8 @@ nav {
   color: var(--terracotta);
 }
 
-/* MUSIC */
-#music {
-  min-height: 88vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-
-.music-card {
-  width: 100%;
-  max-width: 490px;
-  margin-top: 38px;
-  padding: 42px 35px;
-  background: var(--navy);
-  color: var(--paper);
-  position: relative;
-  box-shadow: 12px 13px 0 rgba(183,161,138,.35);
-  transform: rotate(-1deg);
-  transition: .35s;
-}
-
-.music-card:hover {
-  transform: rotate(0) translateY(-4px);
-}
-
-.music-card::before {
-  content: "";
-  position: absolute;
-  width: 90px;
-  height: 22px;
-  top: -10px;
-  left: 42%;
-  background: var(--tape);
-  transform: rotate(2deg);
-}
-
-.music-icon {
-  font-size: 31px;
-  color: #e3c9a6;
-  margin-bottom: 15px;
-}
-
-.music-card .eyebrow {
-  color: #e3c9a6;
-  margin-bottom: 14px;
-}
-
-.music-card h3 {
-  color: var(--paper-light);
-  font-size: 31px;
-  margin-bottom: 12px;
-}
-
-.music-card p:not(.eyebrow):not(.music-note) {
-  color: #d4d5d1;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-audio {
-  width: 100%;
-  margin-top: 28px;
-}
-
-.music-note {
-  color: #e3c9a6;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 17px;
-  margin-top: 22px;
-}
-
 /* LETTER */
+
 #letter {
   background: #e9e1d5;
 }
@@ -408,69 +334,17 @@ audio {
   animation: appear .8s ease;
 }
 
-/* THE DAY */
-#the-day {
-  background: var(--navy);
-  color: var(--paper);
-}
-
-#the-day .section-title i {
-  color: #d9b99e;
-}
-
-#the-day .section-description {
-  color: #d0d2d0;
-}
-
-#the-day .eyebrow {
-  color: #dfc7a8;
-}
-
-.video-card {
-  width: min(100%, 350px);
-  margin: 45px auto 0;
-  padding: 13px;
-  background: var(--paper-light);
-  box-shadow: 14px 15px 0 rgba(0,0,0,.16);
-  transform: rotate(1.5deg);
-}
-
-.video-card video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: contain;
-  background: #111;
-}
-
-.video-caption {
-  color: var(--navy);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 17px;
-  margin: 17px 0 5px;
-}
-
-#the-day .paper-button {
-  border-color: #e2c9a8;
-  color: #f3eee5;
-}
-
-#the-day .paper-button:hover {
-  background: #e2c9a8;
-  color: var(--navy);
-}
-
 /* CAMERA ROLL */
+
 #memories {
   background: #e9e1d5;
 }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  max-width: 1050px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 780px;
   margin: 55px auto 0;
   align-items: center;
 }
@@ -511,7 +385,7 @@ audio {
 .gallery img {
   display: block;
   width: 100%;
-  height: 300px;
+  height: 340px;
   object-fit: cover;
 }
 
@@ -534,7 +408,8 @@ audio {
   letter-spacing: 1px;
 }
 
-/* STUDY */
+/* ABOUT YOU */
+
 #study {
   background: var(--paper);
 }
@@ -549,7 +424,7 @@ audio {
 }
 
 .study-card {
-  padding: 15px 15px 28px;
+  padding: 35px 25px 35px;
   background: var(--paper-light);
   border: 1px solid var(--line);
   box-shadow: 0 8px 20px rgba(48,40,30,.06);
@@ -570,20 +445,6 @@ audio {
 
 .study-card:hover {
   transform: translateY(-7px) rotate(0);
-}
-
-.study-placeholder {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #e5ddd0;
-  color: var(--blue);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 17px;
-  margin-bottom: 23px;
 }
 
 .study-number {
@@ -618,6 +479,7 @@ audio {
 }
 
 /* SECRET */
+
 #secret {
   background: var(--navy);
   color: var(--paper);
@@ -681,6 +543,7 @@ audio {
 }
 
 /* FOOTER */
+
 footer {
   position: relative;
   z-index: 1;
@@ -703,6 +566,7 @@ footer span {
 }
 
 /* RESPONSIVE */
+
 @media (max-width: 760px) {
   nav {
     flex-direction: column;
@@ -738,10 +602,6 @@ footer span {
     letter-spacing: 1.5px;
   }
 
-  .music-card {
-    padding: 36px 22px;
-  }
-
   .letter-card {
     padding: 45px 25px 35px;
   }
@@ -767,10 +627,6 @@ footer span {
 
   .study-card:hover {
     transform: translateY(-5px);
-  }
-
-  .study-placeholder {
-    aspect-ratio: 4 / 3;
   }
 
   .secret-box {
@@ -807,61 +663,57 @@ footer span {
 </head>
 
 <body>
+
 <div class="particles" id="particles"></div>
 
 <!-- OPENING -->
+
 <section id="opening">
   <div class="opening-frame">
     <p class="opening-date">DECEMBER 20, 2026 · A LITTLE SOMETHING FOR YOU</p>
-    <h1 class="opening-title">Happy Birthday,<br><i>Bagas.</i></h1>
-    <p class="opening-subtitle">Enter at ur own risk,<br>you might smile a little :3</p>
-    <button class="paper-button" onclick="enterWebsite()">OPEN YOUR LITTLE SCRAPBOOK ↓</button>
+
+    <h1 class="opening-title">
+      Happy Birthday,<br><i>Bagas.</i>
+    </h1>
+
+    <p class="opening-subtitle">
+      Enter at ur own risk,<br>
+      you might smile a little :3
+    </p>
+
+    <button class="paper-button" onclick="enterWebsite()">
+      OPEN YOUR LITTLE SCRAPBOOK ↓
+    </button>
   </div>
 </section>
 
 <div id="mainWebsite">
+
+<!-- NAVIGATION -->
+
 <nav>
   <div class="nav-logo">Made by Gigi.</div>
+
   <div class="nav-links">
-    <a href="#music">Music</a>
     <a href="#letter">A Letter</a>
-    <a href="#the-day">The Day</a>
     <a href="#memories">Camera Roll</a>
     <a href="#study">About You</a>
     <a href="#secret">Secret</a>
   </div>
 </nav>
 
-<!-- MUSIC -->
-<section id="music">
-  <span class="section-index">02 / 07</span>
-  <p class="eyebrow">02 / JUST PRESS PLAY</p>
-  <h2 class="section-title">Oh, this one's<br><i>for you.</i></h2>
-  <p class="section-description">Found a song I wanted to share with you, so here it is.</p>
-  <div class="rule"></div>
-
-  <div class="music-card">
-    <div class="music-icon">♫</div>
-    <p class="eyebrow">GIGI'S PICK</p>
-    <h3>A song for you.</h3>
-    <p>No big reason. I just thought you'd like this one.</p>
-   <audio id="bgMusic" controls preload="metadata">
-  <source src="./music.mp3" type="audio/mpeg">
-  Your browser does not support audio.
-</audio>
-    <p id="audioStatus" style="font-size:11px;color:#e3c9a6;margin-top:8px;display:none;"></p>
-    <p class="music-note">okay, enjoy listening!</p>
-  </div>
-
-  <button class="paper-button" onclick="goTo('letter')">A FEW WORDS FOR YOU →</button>
-</section>
-
 <!-- LETTER -->
+
 <section id="letter">
-  <span class="section-index">03 / 07</span>
-  <p class="eyebrow">03 / A FEW WORDS FOR YOU</p>
+  <span class="section-index">02 / 05</span>
+
+  <p class="eyebrow">02 / A FEW WORDS FOR YOU</p>
+
   <h2 class="section-title">Dear, Bagas.</h2>
-  <p class="section-description">Some things are better written than left unsaid.</p>
+
+  <p class="section-description">
+    Some things are better written than left unsaid.
+  </p>
 
   <div class="letter-card">
     <h3>A little note for u</h3>
@@ -872,6 +724,7 @@ hope ykno that i love u so much, with every ounce of my being.
 thanku for being alive & for choosing me to be ur gf yayay!</p>
 
     <div id="letterContent">
+
       <p class="letter-text">ikno life hasnt always been the easiest on u, and ikno there are things ure still figuring out along the way.
 
 but i hope u know how much i admire u, for the way u keep going despite everything and for the person u've become today.</p>
@@ -883,42 +736,41 @@ the silly arguments, and everything in between with.</p>
       <p class="letter-text">i love u, bagas. so so much. happy birthday to my favorite person
 to annoy for the rest of my life (if u'll let me) hehe 🤓🤓♥️♾️</p>
 
-      <p class="letter-signature">With love,<br>Gigi.</p>
+      <p class="letter-signature">
+        With love,<br>Gigi.
+      </p>
+
     </div>
 
-    <button class="paper-button" onclick="toggleLetter()" id="letterButton">READ THIS</button>
+    <button class="paper-button" onclick="toggleLetter()" id="letterButton">
+      READ THIS
+    </button>
   </div>
 
-  <button class="paper-button" onclick="goTo('the-day')">KEEP GOING →</button>
-</section>
-
-<!-- THE DAY IT STARTED -->
-<section id="the-day">
-  <span class="section-index" style="color:rgba(243,238,229,.45)">04 / 07</span>
-  <p class="eyebrow">04 / THE DAY IT STARTED</p>
-  <h2 class="section-title">So, this is<br><i>where it started.</i></h2>
-  <p class="section-description">Some moments deserve to be replayed. And this one's definitely one of them.</p>
-
-  <div class="video-card">
-    <video controls playsinline preload="metadata">
-      <source src="./proposal.mp4" type="video/mp4">
-      Your browser does not support video.
-    </video>
-    <p class="video-caption">well, look at us now.</p>
-  </div>
-
-  <button class="paper-button" onclick="goTo('memories')">AND THERE'S MORE →</button>
+  <button class="paper-button" onclick="goTo('memories')">
+    KEEP GOING →
+  </button>
 </section>
 
 <!-- CAMERA ROLL -->
+
 <section id="memories">
-  <span class="section-index">05 / 07</span>
-  <p class="eyebrow">05 / OUR CAMERA ROLL</p>
-  <h2 class="section-title">Silly snapshots,<br><i>and silly u.</i></h2>
-  <p class="section-description">Just proof of how fun u make things.</p>
+  <span class="section-index">03 / 05</span>
+
+  <p class="eyebrow">03 / OUR CAMERA ROLL</p>
+
+  <h2 class="section-title">
+    Silly snapshots,<br><i>and silly u.</i>
+  </h2>
+
+  <p class="section-description">
+    Just proof of how fun u make things.
+  </p>
+
   <div class="rule"></div>
 
   <div class="gallery">
+
     <div class="photo-frame">
       <img src="./photo1.jpg" alt="Our memory 1">
       <span class="photo-label">little moment no. 01</span>
@@ -939,46 +791,47 @@ to annoy for the rest of my life (if u'll let me) hehe 🤓🤓♥️♾️</p>
       <span class="photo-label">little moment no. 04</span>
     </div>
 
-    <div class="photo-frame">
-      <img src="./photo5.jpg" alt="Our memory 5">
-      <span class="photo-label">little moment no. 05</span>
-    </div>
-
-    <div class="photo-frame">
-      <img src="./photo6.jpg" alt="Our memory 6">
-      <span class="photo-label">little moment no. 06</span>
-    </div>
   </div>
 
-  <p class="photo-note">Glad I have all these with u.</p>
-  <button class="paper-button" onclick="goTo('study')">A LITTLE ABOUT YOU →</button>
+  <p class="photo-note">
+    Glad I have all these with u.
+  </p>
+
+  <button class="paper-button" onclick="goTo('study')">
+    A LITTLE ABOUT YOU →
+  </button>
 </section>
 
-<!-- A STUDY OF YOU -->
+<!-- ABOUT YOU -->
+
 <section id="study">
-  <span class="section-index">06 / 07</span>
-  <p class="eyebrow">06 / THROUGH MY EYES</p>
-  <h2 class="section-title">Tentang kamu,<br><i>Bagas.</i></h2>
-  <p class="section-description">Beberapa hal kecil yang menurutku paling menggambarkan kamu.</p>
+  <span class="section-index">04 / 05</span>
+
+  <p class="eyebrow">04 / THROUGH MY EYES</p>
+
+  <h2 class="section-title">
+    Tentang kamu,<br><i>Bagas.</i>
+  </h2>
+
+  <p class="section-description">
+    Beberapa hal kecil yang menurutku paling menggambarkan kamu.
+  </p>
 
   <div class="study-grid">
 
     <article class="study-card">
-      <div class="study-placeholder">a face that makes me laugh</div>
       <p class="study-number">01 / THE FUNNY ONE</p>
       <h3>Selalu ada lucunya.</h3>
       <p>Kamu punya cara sendiri buat bikin sesuatu jadi lucu, bahkan di saat kamu nggak sedang berusaha melucu. Kadang tingkahmu memang di luar dugaan, tapi justru itu yang bikin hari-hari jadi lebih seru.</p>
     </article>
 
     <article class="study-card">
-      <div class="study-placeholder">someone who makes an effort</div>
       <p class="study-number">02 / THE EFFORT</p>
       <h3>Soal usaha.</h3>
       <p>Aku tahu kamu bukan orang yang cuma berhenti di kata-kata. Ada banyak hal yang kamu coba usahakan, bahkan mungkin ada beberapa yang nggak selalu aku lihat secara langsung. Tapi bukan berarti aku nggak menghargainya.</p>
     </article>
 
     <article class="study-card">
-      <div class="study-placeholder">still trying, always</div>
       <p class="study-number">03 / ALWAYS TRYING</p>
       <h3>Nggak berhenti mencoba.</h3>
       <p>Aku suka bagaimana kamu tetap mencari cara untuk mengusahakan hal-hal yang penting buatmu. Kamu mungkin nggak selalu punya semua jawabannya, tapi aku tahu kamu mau mencoba.</p>
@@ -986,38 +839,56 @@ to annoy for the rest of my life (if u'll let me) hehe 🤓🤓♥️♾️</p>
 
   </div>
 
-  <p class="study-ending">Dan mungkin masih banyak hal tentang kamu yang belum sempat aku tulis di sini. Tapi semoga kamu tahu, ada banyak hal dari dirimu yang selalu aku perhatikan.</p>
+  <p class="study-ending">
+    Dan mungkin masih banyak hal tentang kamu yang belum sempat aku tulis di sini. Tapi semoga kamu tahu, ada banyak hal dari dirimu yang selalu aku perhatikan.
+  </p>
 
-  <button class="paper-button" onclick="goTo('secret')">ONE LAST THING →</button>
+  <button class="paper-button" onclick="goTo('secret')">
+    ONE LAST THING →
+  </button>
 </section>
 
 <!-- SECRET -->
+
 <section id="secret">
-  <span class="section-index" style="color:rgba(243,238,229,.45)">07 / 07</span>
-  <p class="eyebrow">07 / JUST BETWEEN US</p>
+  <span class="section-index" style="color:rgba(243,238,229,.45)">05 / 05</span>
+
+  <p class="eyebrow">05 / JUST BETWEEN US</p>
+
   <h2 class="section-title">One little secret.</h2>
-  <p class="section-description">There's something I've been saving just for you.</p>
+
+  <p class="section-description">
+    There's something I've been saving just for you.
+  </p>
 
   <div class="secret-box">
+
     <p class="eyebrow">just one more thing before u go</p>
 
-    <button class="paper-button" onclick="revealSecret()">OPEN THIS</button>
+    <button class="paper-button" onclick="revealSecret()">
+      OPEN THIS
+    </button>
 
     <div class="secret-message" id="secretMessage">
       I'm really glad it's you.<br><br>
       And I'll keep finding my way back.<br>
       to the little things that make us, us.
     </div>
+
   </div>
 </section>
+
+<!-- FOOTER -->
 
 <footer>
   <p>MADE WITH <span>LOVE</span>, I LOVE YOU.</p>
   <p>Made by Gigi · 2026</p>
 </footer>
+
 </div>
 
 <script>
+
 function enterWebsite() {
   document.getElementById("opening").style.display = "none";
   document.getElementById("mainWebsite").style.display = "block";
@@ -1026,6 +897,7 @@ function enterWebsite() {
 
 function goTo(sectionId) {
   const target = document.getElementById(sectionId);
+
   if (target) {
     target.scrollIntoView({ behavior: "smooth" });
   }
@@ -1034,6 +906,7 @@ function goTo(sectionId) {
 function toggleLetter() {
   const content = document.getElementById("letterContent");
   const button = document.getElementById("letterButton");
+
   const isOpen = content.style.display === "block";
 
   content.style.display = isOpen ? "none" : "block";
@@ -1042,16 +915,6 @@ function toggleLetter() {
 
 function revealSecret() {
   document.getElementById("secretMessage").style.display = "block";
-}
-
-const bgMusic = document.getElementById("bgMusic");
-const audioStatus = document.getElementById("audioStatus");
-
-if (bgMusic) {
-  bgMusic.addEventListener("error", () => {
-    audioStatus.style.display = "block";
-    audioStatus.textContent = "music.mp3 gagal dimuat (cek nama file di repo & commit ulang).";
-  });
 }
 
 const particleContainer = document.getElementById("particles");
@@ -1066,6 +929,7 @@ for (let i = 0; i < 18; i++) {
 
   particleContainer.appendChild(particle);
 }
+
 </script>
 
 </body>
